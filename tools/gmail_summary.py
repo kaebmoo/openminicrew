@@ -249,7 +249,7 @@ class GmailSummaryTool(BaseTool):
                     system=system,
                     user_id=user_id,
                 ),
-                timeout=90,
+                timeout=110,  # ต้อง > MATCHA_TIMEOUT และ < DISPATCH_TIMEOUT(120)
             )
             log.info(f"[gmail_summary] user={user_id} LLM done model={resp.get('model')} tokens={resp.get('token_used')}")
 
