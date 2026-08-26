@@ -41,3 +41,6 @@ htmlcov/
 /plan
 AUDIT.md
 /security-reports
+
+# === Redis ===
+dump.rdb
