@@ -27,10 +27,11 @@ log = get_logger(__name__)
 _DEFAULT_API_URL = "https://api.opentyphoon.ai/v1/chat/completions"
 _DEFAULT_MODEL = "gpt-4o"
 
+# ponytail: ไม่ retry ReadTimeout — model gen ช้า ไม่ใช่ request หาย
+# retry แล้วได้แค่ยิงซ้ำใส่ GPU ที่ติดคิวอยู่ + กิน budget จนโดน outer timeout ฆ่า
 _RETRYABLE = (
     httpx.ConnectError,
     httpx.ConnectTimeout,
-    httpx.ReadTimeout,
 )
 
 
